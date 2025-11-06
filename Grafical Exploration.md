@@ -15,7 +15,7 @@ Daily patterns are also in line with expectations. During working hours, especia
 
 ### Power Generation
 In our [Dataset](https://github.com/lar-tech/electricity-demand-forecasting/wiki/Dataset), we explained that the power generation data represents the entire 50Hertz region, not only our local CHP plant. To better understand the broader context in which our power plant operates, we analyze how energy generation, grid demand, and weather conditions interact.
-![](./plots/power_generation_by_source.svg)
+![](./plots/power_generation_by_source.png)
 The composition of power generation in the 50Hertz region shows that lignite (brown coal) and wind energy form the backbone of electricity production, while solar energy contributes mainly during daylight hours. This stacked area plot illustrates short-term fluctuations (here for a single week) that follow daily and weather-dependent cycles. Solar generation peaks sharply during midday, whereas wind and lignite provide the more stable base load.
 
 ### Power Consumption
