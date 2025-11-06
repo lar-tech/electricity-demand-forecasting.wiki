@@ -27,7 +27,9 @@ We can observe: A strong seasonal pattern, with higher loads in winter and lower
 It is immediately evident that power generation and temperature are inversely related. During colder periods, power demand and generation rise sharply, especially in winter, while they drop during warm months. This negative correlation is expected, as the plant’s output is closely tied to heating demand and general energy consumption.
 ![](./plots/power_and_temperature_over_time.svg)
 To capture these relationships quantitatively, we computed the correlation matrix between power generation, grid variables, and weather indicators.
+
 ![](./plots/correlation_heatmap.svg)
+
 Now to some key observations. Power and temperature show a strong negative correlation ($\approx −0.77$), confirming that colder weather drives higher production. Wind Onshore Generation correlates moderately with average wind speed, as expected. Solar Generation correlates positively with sunshine duration, but not perfectly. This weaker correlation can be explained by spatial differences. Our local weather data stem from a single weather station near the CHP plant. eneration data, however, cover the entire 50Hertz control area, which is geographically much larger. Thus, sunny conditions in Berlin do not necessarily mean sunshine across the whole region.
 
 
