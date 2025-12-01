@@ -13,6 +13,25 @@ At this stage, we do not yet know which of these features will be most relevant 
 ## Public Holidays
 To identify public holidays within this period, we use the Holiday [API](https://digidates.de/api/v1/germanpublicholidays?year={year}&region=de-be) in the `fetch_holiday_data()` function. Each date in the dataset is then labeled as `True` if it corresponds to a public holiday, and `False` otherwise.
 
+We also implemented a small scraper to retrieve Berlin school holidays and “bridge days” (Brückentage) from https://www.schulferien.org/deutschland/ferien/￼. To avoid long strings in the dataset, the following coding scheme is used for the different school holiday periods:
+```
+"Winterferien":      "1",
+"Osterferien":       "2",
+"Pfingstferien":     "3",
+"Sommerferien":      "4",
+"Herbstferien":      "5",
+"Weihnachtsferien":  "6"
+```
+These holiday periods typically occur around the following times in Berlin:
+- Winter break: early February, usually 1 week
+- Easter break: late March to mid-April, around 1–2 weeks
+- Pentecost break: late May to early June, usually a few days to one week
+- Summer break: late June to early August, around 6 weeks
+- Autumn break: mid-October, roughly 1–2 weeks
+- Christmas break: late December to early January, around 1–2 weeks
+
+Bridge days are encoded with "7". All values are stored in the School Holidays column.
+
 Additionally, we use several built-in Pandas datetime functions to extract temporal features such as the hour of the day, day of the week, month, and whether the day falls on a weekend. These values are stored in separate columns as shown below:
 ```
 df['Hour'] = df['Datetime'].dt.hour
