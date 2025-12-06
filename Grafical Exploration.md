@@ -1,17 +1,17 @@
-In this section, we explore our dataset visually to gain an intuitive understanding of the data and its temporal patterns. This helps us later interpret what our predictive model learns and assess whether its forecasts are plausible. Our main objective is to predict the required power output of the CHP plant, so we begin by examining the Power feature in detail.
+In this section, we explore our dataset visually to gain an intuitive understanding of the data and its temporal patterns. This helps us later interpret what our predictive model learns and assess whether its forecasts are plausible. Our main objective is to predict the energy demand, so we begin by examining the Grid Load feature in detail.
 
 ### Power Plant Generation
-![](./plots/power_over_time.svg)
-We observe a clear seasonal pattern across multiple years: power generation is significantly higher during the winter months and lower in the summer. This aligns with heating demand, which increases in colder months. Moreover, the overall yearly structure appears consistent, indicating stable long-term operation of the plant.
-![](./plots/power_distribution_by_year.svg)
-The yearly distributions show two prominent modes, one corresponding roughly to the winter months (high generation) and one to the summer (low generation). Interestingly, the shape remains stable over time, suggesting that no major structural or operational changes occurred in the plant’s behavior across the examined years.
-![](./plots/average_annual_course_of_power.svg)
-Averaging across all years highlights the typical annual cycle of power generation. Power production peaks in winter and drops sharply in summer, reaching its minimum around June and July. This confirms that the main driving factor is seasonal heating demand, not random fluctuations.
-![](./plots/average_power_by_day_and_season.svg)
-Breaking the data down by season and day of the week reveals another clear pattern: power generation decreases during weekends, regardless of season. At first, this might seem counterintuitive, but it becomes reasonable once we consider industrial activity, many factories and offices reduce operations on weekends, leading to lower overall energy demand. Public holidays show similar behavior.
+![](./plots/power_consumption_over_time.svg)
+We observe a clear seasonal pattern across multiple years: grid load (electricity demand) is significantly higher during the winter months and lower in the summer. This is consistent with heating and lighting needs, which increase in colder and darker periods of the year. The overall yearly structure appears stable, indicating persistent and recurring demand patterns in the 50Hertz region over time.
+![](./plots/load_distribution_by_year.svg)
+The yearly distributions reveal two prominent modes, one corresponding roughly to the winter months (higher grid load) and one to the summer months (lower grid load). The overall shape of the distributions remains remarkably stable across the years, indicating that the fundamental demand patterns in the 50Hertz region have not undergone major structural changes during the observed period.
+![](./plots/average_annual_course.svg)
+Averaging across all years highlights the typical annual cycle of electricity demand. Grid load reaches its highest levels during the winter months and declines throughout spring, reaching its minimum in June and July. This pattern reflects general seasonal demand dynamics, such as increased indoor activity and lighting needs in winter. A notable feature is the pronounced dip around the Christmas and New Year period, where industrial activity slows down significantly, leading to a temporary reduction in demand.
+![](./plots/average_load_by_day_and_season.svg)
+Daily patterns also follow well-known demand dynamics. Across all seasons, grid load is higher on weekdays and decreases noticeably toward the weekend, reflecting reduced industrial and commercial activity. Within weekdays, demand is typically highest during daytime hours and lower during the night. These patterns are smoother in summer, when overall demand is lower and more stable, and more pronounced in winter, when daily routines and heating-related usage lead to stronger fluctuations.
 
-![](./plots/average_power_by_hour_and_season.svg)
-Daily patterns are also in line with expectations. During working hours, especially in the morning and early afternoon, power generation tends to be higher. In contrast, during late-night or early-morning hours, production slightly decreases. These variations are smoother in the summer (where total power output is generally low) and more pronounced in winter, when both demand and operational flexibility are higher.
+![](./plots/average_load_by_hour_and_season.svg)
+Daily load patterns show the typical intraday cycle of electricity demand. In all seasons, grid load increases sharply in the early morning as households and workplaces become active, reaches its peak around late morning to early afternoon, and then gradually declines into the evening and night. The overall pattern is smoother in summer, when total demand is lower and more stable, whereas winter shows stronger fluctuations and higher peaks due to increased heating, lighting, and general activity during colder months.
 
 ### Power Generation
 In our [Dataset](https://github.com/lar-tech/electricity-demand-forecasting/wiki/Dataset), we explained that the power generation data represents the entire 50Hertz region, not only our local CHP plant. To better understand the broader context in which our power plant operates, we analyze how energy generation, grid demand, and weather conditions interact.
@@ -21,16 +21,17 @@ The composition of power generation in the 50Hertz region shows that lignite (br
 ### Power Consumption
 The grid load represents total electricity demand, while the residual load describes the remaining demand after subtracting renewable generation (i.e., the portion that must be met by conventional power plants).
 ![](./plots/grid_and_residual_load_over_time.svg)
-We can observe: A strong seasonal pattern, with higher loads in winter and lower loads in summer. Increasing volatility in residual load over time, which reflects the growing share of variable renewables in the grid. These fluctuations directly influence how often and how strongly the CHP plant must react to balance demand and supply.
+We can observe: A strong seasonal pattern, with higher loads in winter and lower loads in summer. Increasing volatility in residual load over time, which reflects the growing share of variable renewables in the grid. These fluctuations directly influence how often and how strongly power plants must react to balance demand and supply.
 
 ### Weather
-It is immediately evident that power generation and temperature are inversely related. During colder periods, power demand and generation rise sharply, especially in winter, while they drop during warm months. This negative correlation is expected, as the plant’s output is closely tied to heating demand and general energy consumption.
-![](./plots/power_and_temperature_over_time.svg)
+It is immediately evident that grid load and temperature are inversely related. During colder periods, electricity demand rises sharply, particularly in winter, whereas warmer months are associated with considerably lower load levels. This negative correlation reflects typical seasonal demand drivers: colder temperatures increase heating, lighting, and indoor activity, while warm periods reduce these needs. Overall, temperature appears to be one of the strongest predictors of large-scale consumption patterns.
+![](./plots/load_and_temperature_over_time.svg)
 To capture these relationships quantitatively, we computed the correlation matrix between power generation, grid variables, and weather indicators.
 
 ![](./plots/correlation_heatmap.svg)
 
-Now to some key observations. Power and temperature show a strong negative correlation ($\approx −0.77$), confirming that colder weather drives higher production. Wind Onshore Generation correlates moderately with average wind speed, as expected. Solar Generation correlates positively with sunshine duration, but not perfectly. This weaker correlation can be explained by spatial differences. Our local weather data stem from a single weather station near the CHP plant. eneration data, however, cover the entire 50Hertz control area, which is geographically much larger. Thus, sunny conditions in Berlin do not necessarily mean sunshine across the whole region.
+Several relationships stand out clearly. Grid load and temperature show a negative correlation, consistent with the observation that colder periods lead to higher electricity demand. Wind onshore generation correlates positively with average wind speed, and solar generation correlates strongly with sunshine duration. These relationships behave as expected.
 
+For this correlation matrix, we used data from a single weather station to illustrate the general dependencies. In the full dataset, however, multiple weather stations across the region are included. Because of this, correlations between weather variables and generation types can vary spatially, e.g., wind speeds at northern stations tend to correlate more strongly with offshore wind generation than weather conditions in Berlin.
 
-We considered extending the dataset by including weather data for the entire 50Hertz area. However, this approach would introduce several challenges. Averaging over such a large region would blur local weather effects. Spatially matching solar and wind data with corresponding generation sites would be complex and somewhat arbitrary. Fortunately, the generation data itself already implicitly contain regional weather information, for instance, high solar generation can only occur under high sunshine duration. Therefore, our current setup already captures the essential dynamics without unnecessary data complexity.
+This means that while a single station helps visualize the core relationships, the broader dataset captures regional differences more accurately and reflects the geographically distributed nature of energy generation in the 50Hertz area.
